@@ -31,6 +31,16 @@ internal enum class License(
     title = "Agrona",
     notices = listOf(generateApache2Notice(2014..2025, "Real Logic Unlimited"))
   ),
+  ACCOMPANIST(
+    title = "Accompanist",
+    notices = listOf(
+      generateApache2Notice(2020..2020, "The Android Open Source Project")
+    )
+  ),
+  ANIMATED_TEXT_DIFF(
+    title = "AnimatedTextDiff",
+    notices = listOf(generateApache2Notice(2025..2025, "Amir Aghajari"))
+  ),
   ASSERTJ(
     title = "AssertJ",
     notices = listOf(buildAnnotatedString {
@@ -60,7 +70,9 @@ internal enum class License(
 
 private fun generateApache2Notice(years: IntRange, holder: String) =
   buildAnnotatedString {
-    appendLine("Copyright © ${years.first}–${years.last} $holder")
+    append("Copyright © ")
+    append(years.singleOrNull()?.toString() ?: "${years.first}–${years.last}")
+    appendLine(" $holder")
     appendLine()
     appendLine(
       "Licensed under the Apache License, Version 2.0 (the \"License\"); " +

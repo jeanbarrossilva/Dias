@@ -44,6 +44,7 @@ android-test = { group = 'androidx.test', name = 'core', version = '1.7.0' }
 android-test-espresso-core = { group = 'androidx.test.espresso', name = 'espresso-core', version.ref = 'android-test-espresso' }
 android-test-espresso-intents = { group = 'androidx.test.espresso', name = 'espresso-intents', version.ref = 'android-test-espresso' }
 android-tools-build-gradleApi = { group = 'com.android.tools.build', name = 'gradle-api', version.ref = 'android-gradle' }
+animatedTextDiff = { group = 'com.github.Aghajari', name = 'AnimatedTextDiff', version = 'a93862e57c' }
 assertJ = { group = 'org.assertj', name = 'assertj-core', version = '3.27.7' }
 guava = { group = 'com.google.guava', name = 'guava', version = '33.7.1-android' }
 javaDiffUtils = { group = 'io.github.java-diff-utils', name = 'java-diff-utils', version = '4.15' }

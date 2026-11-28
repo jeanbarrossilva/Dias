@@ -16,6 +16,12 @@
 
 package com.jeanbarrossilva.dias.app.feature.settings
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,7 +43,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -45,14 +54,14 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import br.com.orcinus.orca.platform.autos.kit.action.setting.Section
+import com.aghajari.compose.animatedtextdiff.AnimatedTextDiff
+import com.aghajari.compose.animatedtextdiff.DiffCleanupStrategy
 import com.jeanbarrossilva.dias.R
 import com.jeanbarrossilva.dias.app.feature.settings.SettingsDefaults.Padding
 import com.jeanbarrossilva.dias.app.ui.spacing
@@ -79,19 +88,44 @@ internal fun Settings(
   modifier: Modifier = Modifier
 ) {
   val navController = rememberNavController()
-  val backStackEntry by navController.currentBackStackEntryAsState()
   val topAppBarScrollBehavior = exitUntilCollapsedScrollBehavior()
+  var isTopAppBarExpanded by remember { mutableStateOf(true) }
+  val topAppBarHeightOffset by animateFloatAsState(
+    if (isTopAppBarExpanded)
+      0f
+    else
+      topAppBarScrollBehavior.state.heightOffsetLimit
+  )
+
+  // ideally, we'd use `navController.currentBackStackEntryAsState()`'s
+  // destination's label and set it according to the current route; however,
+  // in navigation-compose v2.10.2, changes to it seem to get lost in between
+  // compositions, and the displayed label remains outdated.
+  var currentLabel by rememberSaveable { mutableStateOf("") }
+
+  var isFirstComposition by rememberSaveable { mutableStateOf(true) }
+
+  LaunchedEffect(topAppBarHeightOffset) {
+    topAppBarScrollBehavior.state.heightOffset = topAppBarHeightOffset
+  }
 
   Scaffold(
     modifier.nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
     topBar = {
       LargeFlexibleTopAppBar(
         title = {
-          Text(
-            backStackEntry?.destination?.label?.toString()
-              ?: stringResource(R.string.settings)
-          )
+          if (isFirstComposition)
+            Text(currentLabel)
+          else
+            AnimatedTextDiff(
+              currentLabel,
+              Modifier.fillMaxWidth(),
+              diffCleanupStrategy = DiffCleanupStrategy.Semantic,
+              enter = { _, _ -> fadeIn() + slideInVertically { it } },
+              exit = { _, _ -> fadeOut() + slideOutVertically { -it } }
+            )
         },
+        Modifier.animateContentSize(),
         navigationIcon = {
           IconButton(onClick = {
             if (!navController.popBackStack())
@@ -115,23 +149,22 @@ internal fun Settings(
       navController,
       startDestination = Routes.Settings
     ) {
-      composable<Routes.Licenses> { backStackEntry ->
-        LaunchedEffect(Unit) {
-          backStackEntry.destination.label = ""
-          topAppBarScrollBehavior.state.apply {
-            heightOffset = heightOffsetLimit
-          }
-        }
-
+      composable<Routes.Licenses> {
+        val label = stringResource(R.string.settings_legal_licenses)
+        LaunchedEffect(Unit) { isTopAppBarExpanded = false }
+        LaunchedEffect(label) { currentLabel = label }
         Licenses(contentPadding = contentPadding)
       }
 
-      composable<Routes.Settings> { backStackEntry ->
+      composable<Routes.Settings> {
         val label = stringResource(R.string.settings)
 
         LaunchedEffect(Unit) {
-          backStackEntry.destination.label = label
+          isTopAppBarExpanded = true
+          isFirstComposition = false
         }
+
+        LaunchedEffect(label) { currentLabel = label }
 
         LazyColumn(
           Modifier.padding(

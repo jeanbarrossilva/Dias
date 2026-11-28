@@ -44,6 +44,7 @@ dependencies {
   implementation(libs.android.material)
   implementation(libs.android.navigation.compose)
   implementation(libs.android.room.runtime)
+  implementation(libs.animatedTextDiff)
   implementation(libs.javaDiffUtils)
   implementation(libs.kotlin.reflect)
   testImplementation(libs.android.test.espresso.core)
