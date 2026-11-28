@@ -43,6 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -56,9 +57,8 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.ui.NavDisplay
 import br.com.orcinus.orca.platform.autos.kit.action.setting.Section
 import com.aghajari.compose.animatedtextdiff.AnimatedTextDiff
 import com.aghajari.compose.animatedtextdiff.DiffCleanupStrategy
@@ -66,19 +66,15 @@ import com.jeanbarrossilva.dias.R
 import com.jeanbarrossilva.dias.app.feature.settings.SettingsDefaults.Padding
 import com.jeanbarrossilva.dias.app.ui.spacing
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
-import kotlinx.serialization.Serializable
 
 private enum class ContentType {
   Authorship,
   Section
 }
 
-private object Routes {
-  @Serializable
-  object Licenses
-
-  @Serializable
-  object Settings
+private sealed interface Route {
+  data object Licenses: Route
+  data object Settings: Route
 }
 
 @Composable
@@ -87,7 +83,7 @@ internal fun Settings(
   onExit: () -> Unit,
   modifier: Modifier = Modifier
 ) {
-  val navController = rememberNavController()
+  val backStack = remember { mutableStateListOf<Route>(Route.Settings) }
   val topAppBarScrollBehavior = exitUntilCollapsedScrollBehavior()
   var isTopAppBarExpanded by remember { mutableStateOf(true) }
   val topAppBarHeightOffset by animateFloatAsState(
@@ -128,7 +124,7 @@ internal fun Settings(
         Modifier.animateContentSize(),
         navigationIcon = {
           IconButton(onClick = {
-            if (!navController.popBackStack())
+            if (backStack.removeLastOrNull() == null)
               onExit()
           }) {
             Icon(
@@ -145,52 +141,57 @@ internal fun Settings(
       PaddingValues(Padding) + scaffoldPadding
     }
 
-    NavHost(
-      navController,
-      startDestination = Routes.Settings
-    ) {
-      composable<Routes.Licenses> {
-        val label = stringResource(R.string.settings_legal_licenses)
-        LaunchedEffect(Unit) { isTopAppBarExpanded = false }
-        LaunchedEffect(label) { currentLabel = label }
-        Licenses(contentPadding = contentPadding)
-      }
-
-      composable<Routes.Settings> {
-        val label = stringResource(R.string.settings)
-
-        LaunchedEffect(Unit) {
-          isTopAppBarExpanded = true
-          isFirstComposition = false
+    NavDisplay(
+      backStack,
+      onBack = backStack::removeLastOrNull,
+      entryProvider = entryProvider {
+        entry<Route.Licenses> {
+          val label = stringResource(R.string.settings_legal_licenses)
+          LaunchedEffect(Unit) { isTopAppBarExpanded = false }
+          LaunchedEffect(label) { currentLabel = label }
+          Licenses(contentPadding = contentPadding)
         }
 
-        LaunchedEffect(label) { currentLabel = label }
+        entry<Route.Settings> {
+          val label = stringResource(R.string.settings)
 
-        LazyColumn(
-          Modifier.padding(
-            start = contentPadding
-              .calculateStartPadding(LocalLayoutDirection.current),
-            end = contentPadding
-              .calculateEndPadding(LocalLayoutDirection.current)
-          )
-        ) {
-          spacing(Orientation.Vertical, contentPadding.calculateTopPadding())
-
-          item(contentType = ContentType.Section) {
-            LegalSection(
-              onNavigationToLicenses = {
-                navController.navigate(Routes.Licenses)
-              },
-              onNavigationToPrivacyPolicy
-            )
+          LaunchedEffect(Unit) {
+            isTopAppBarExpanded = true
+            isFirstComposition = false
           }
 
-          spacing(Orientation.Vertical, DiasTheme.Spacing.xl)
-          item(contentType = ContentType.Authorship) { Authorship() }
-          spacing(Orientation.Vertical, contentPadding.calculateBottomPadding())
+          LaunchedEffect(label) { currentLabel = label }
+
+          LazyColumn(
+            Modifier.padding(
+              start = contentPadding
+                .calculateStartPadding(LocalLayoutDirection.current),
+              end = contentPadding
+                .calculateEndPadding(LocalLayoutDirection.current)
+            )
+          ) {
+            spacing(
+              Orientation.Vertical,
+              contentPadding.calculateTopPadding()
+            )
+
+            item(contentType = ContentType.Section) {
+              LegalSection(
+                onNavigationToLicenses = { backStack.add(Route.Licenses) },
+                onNavigationToPrivacyPolicy
+              )
+            }
+
+            spacing(Orientation.Vertical, DiasTheme.Spacing.xl)
+            item(contentType = ContentType.Authorship) { Authorship() }
+            spacing(
+              Orientation.Vertical,
+              contentPadding.calculateBottomPadding()
+            )
+          }
         }
       }
-    }
+    )
   }
 }
 
