@@ -21,25 +21,38 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 
-private const val APACHE_2_URL = "https://www.apache.org/licenses/LICENSE-2.0"
+private const val APACHE_URL = "https://www.apache.org/"
+private const val APACHE_2_URL = "${APACHE_URL}licenses/LICENSE-2.0"
 
 internal enum class License(
   val title: String,
   val notices: List<AnnotatedString>
 ) {
-  AGRONA(
-    title = "Agrona",
-    notices = listOf(generateApache2Notice(2014..2025, "Real Logic Unlimited"))
-  ),
   ACCOMPANIST(
     title = "Accompanist",
     notices = listOf(
       generateApache2Notice(2020..2020, "The Android Open Source Project")
     )
   ),
+  AGRONA(
+    title = "Agrona",
+    notices = listOf(generateApache2Notice(2014..2025, "Real Logic Unlimited"))
+  ),
   ANIMATED_TEXT_DIFF(
     title = "AnimatedTextDiff",
     notices = listOf(generateApache2Notice(2025..2025, "Amir Aghajari"))
+  ),
+  APACHE_COMMONS_LANG(
+    title = "Apache Commons Lang",
+    notices = listOf(buildAnnotatedString {
+      appendLine("Apache Commons Lang")
+      appendLine("Copyright 2001-2026 The Apache Software Foundation")
+      appendLine()
+      appendLine("This product includes software developed at")
+      append("The Apache Software Foundation (")
+      withLink(LinkAnnotation.Url(APACHE_URL)) { append(APACHE_URL) }
+      append(").")
+    })
   ),
   ASSERTJ(
     title = "AssertJ",
@@ -65,6 +78,10 @@ internal enum class License(
   JAVA_DIFF_UTILS(
     title = "java-diff-utils",
     notices = listOf(generateApache2Notice(2009..2026, "Tobias Warneke"))
+  ),
+  ORCA(
+    title = "Orca",
+    notices = (listOf(generateApache2Notice(2023..2026, "Orcinus")))
   )
 }
 
