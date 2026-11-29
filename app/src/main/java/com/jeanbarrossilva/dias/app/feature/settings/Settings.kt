@@ -16,12 +16,18 @@
 
 package com.jeanbarrossilva.dias.app.feature.settings
 
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -48,6 +54,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -57,6 +64,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.util.fastForEach
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import br.com.orcinus.orca.platform.autos.kit.action.setting.Section
@@ -76,15 +84,64 @@ private sealed interface Route {
   @get:Composable
   val title: String
 
+  val isRoot
+    get() = this is Settings
+
   data object Licenses: Route {
     override val title
       @Composable get() = stringResource(R.string.settings_legal_licenses)
+
+    @Composable
+    override fun Content(
+      backStack: SnapshotStateList<Route>,
+      contentPadding: PaddingValues,
+      onNavigationToPrivacyPolicy: () -> Unit,
+      modifier: Modifier
+    ) = Licenses(modifier, contentPadding)
   }
 
   data object Settings: Route {
     override val title
       @Composable get() = stringResource(R.string.settings)
+
+    @Composable
+    override fun Content(
+      backStack: SnapshotStateList<Route>,
+      contentPadding: PaddingValues,
+      onNavigationToPrivacyPolicy: () -> Unit,
+      modifier: Modifier
+    ) {
+      LazyColumn(
+        modifier.padding(
+          start = contentPadding
+            .calculateStartPadding(LocalLayoutDirection.current),
+          end = contentPadding
+            .calculateEndPadding(LocalLayoutDirection.current)
+        )
+      ) {
+        spacing(Orientation.Vertical, contentPadding.calculateTopPadding())
+
+        item(contentType = ContentType.Section) {
+          LegalSection(
+            onNavigationToLicenses = { backStack += Licenses },
+            onNavigationToPrivacyPolicy
+          )
+        }
+
+        spacing(Orientation.Vertical, DiasTheme.Spacing.xl)
+        item(contentType = ContentType.Authorship) { AuthorshipFooter() }
+        spacing(Orientation.Vertical, contentPadding.calculateBottomPadding())
+      }
+    }
   }
+
+  @Composable
+  fun Content(
+    backStack: SnapshotStateList<Route>,
+    contentPadding: PaddingValues,
+    onNavigationToPrivacyPolicy: () -> Unit,
+    modifier: Modifier = Modifier
+  )
 }
 
 @Composable
@@ -94,6 +151,7 @@ internal fun Settings(
   modifier: Modifier = Modifier
 ) {
   val backStack = remember { mutableStateListOf<Route>(Route.Settings) }
+  var isFirstComposition by rememberSaveable { mutableStateOf(true) }
   val topAppBarScrollBehavior = exitUntilCollapsedScrollBehavior()
   var isTopAppBarExpanded by remember { mutableStateOf(true) }
   val topAppBarHeightOffset by animateFloatAsState(
@@ -102,7 +160,6 @@ internal fun Settings(
     else
       topAppBarScrollBehavior.state.heightOffsetLimit
   )
-  var isFirstComposition by rememberSaveable { mutableStateOf(true) }
 
   LaunchedEffect(topAppBarHeightOffset) {
     topAppBarScrollBehavior.state.heightOffset = topAppBarHeightOffset
@@ -114,23 +171,27 @@ internal fun Settings(
       LargeFlexibleTopAppBar(
         title = {
           backStack.lastOrNull()?.title?.let { title ->
-            if (isFirstComposition)
-              Text(title)
-            else
-              AnimatedTextDiff(
-                title,
-                Modifier.fillMaxWidth(),
-                diffCleanupStrategy = DiffCleanupStrategy.Semantic,
-                enter = { _, _ ->
-                  fadeIn() + slideInVertically { height -> height }
-                },
-                exit = { _, _ ->
-                  fadeOut() + slideOutVertically { height -> -height }
-                }
-              )
+            AnimatedTextDiff(
+              title,
+              Modifier.fillMaxWidth(),
+              diffCleanupStrategy = DiffCleanupStrategy.Semantic,
+              enter = { _, _ ->
+                if (isFirstComposition)
+                  EnterTransition.None
+                else
+                  fadeIn() + slideInVertically(initialOffsetY = { height ->
+                    height
+                  })
+              },
+              exit = { _, _ ->
+                fadeOut() + slideOutVertically(targetOffsetY = { height ->
+                  -height
+                })
+              }
+            )
           }
         },
-        Modifier.animateContentSize(),
+        Modifier.animateContentSize(spring(stiffness = Spring.StiffnessHigh)),
         navigationIcon = {
           IconButton(onClick = {
             if (backStack.removeLastOrNull() == null)
@@ -146,50 +207,42 @@ internal fun Settings(
       )
     }
   ) { scaffoldPadding ->
-    val contentPadding = remember(scaffoldPadding) {
-      PaddingValues(Padding) + scaffoldPadding
-    }
+    val contentPadding =
+      remember(scaffoldPadding) { PaddingValues(Padding) + scaffoldPadding }
 
     NavDisplay(
       backStack,
       onBack = backStack::removeLastOrNull,
+      transitionSpec = {
+        slideInHorizontally(initialOffsetX = { height -> height }) togetherWith
+          slideOutHorizontally(targetOffsetX = { height -> -height })
+      },
+      popTransitionSpec = {
+        slideInHorizontally(initialOffsetX = { height -> -height }) togetherWith
+          slideOutHorizontally(targetOffsetX = { height -> height })
+      },
+      predictivePopTransitionSpec = {
+        slideInHorizontally(initialOffsetX = { height -> -height }) togetherWith
+          slideOutHorizontally(targetOffsetX = { height -> height })
+      },
       entryProvider = entryProvider {
-        entry<Route.Licenses> {
-          LaunchedEffect(Unit) { isTopAppBarExpanded = false }
-          Licenses(contentPadding = contentPadding)
-        }
+        Route::class.sealedSubclasses.fastForEach { routeClass ->
+          addEntryProvider(routeClass) { route ->
+            if (route.isRoot)
+              LaunchedEffect(Unit) {
+                isFirstComposition = false
+                isTopAppBarExpanded = true
+              }
+            else
+              LaunchedEffect(Unit) {
+                isTopAppBarExpanded = false
+              }
 
-        entry<Route.Settings> {
-          LaunchedEffect(Unit) {
-            isTopAppBarExpanded = true
-            isFirstComposition = false
-          }
-
-          LazyColumn(
-            Modifier.padding(
-              start = contentPadding
-                .calculateStartPadding(LocalLayoutDirection.current),
-              end = contentPadding
-                .calculateEndPadding(LocalLayoutDirection.current)
-            )
-          ) {
-            spacing(
-              Orientation.Vertical,
-              contentPadding.calculateTopPadding()
-            )
-
-            item(contentType = ContentType.Section) {
-              LegalSection(
-                onNavigationToLicenses = { backStack.add(Route.Licenses) },
-                onNavigationToPrivacyPolicy
-              )
-            }
-
-            spacing(Orientation.Vertical, DiasTheme.Spacing.xl)
-            item(contentType = ContentType.Authorship) { AuthorshipFooter() }
-            spacing(
-              Orientation.Vertical,
-              contentPadding.calculateBottomPadding()
+            route.Content(
+              backStack,
+              contentPadding,
+              onNavigationToPrivacyPolicy,
+              modifier
             )
           }
         }
