@@ -200,7 +200,7 @@ internal fun Settings(onExit: () -> Unit, modifier: Modifier = Modifier) {
         Modifier.animateContentSize(spring(stiffness = Spring.StiffnessHigh)),
         navigationIcon = {
           IconButton(onClick = {
-            if (backStack.removeLastOrNull() == null)
+            if (backStack.size == 1)
               onExit()
           }) {
             Icon(
