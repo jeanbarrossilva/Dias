@@ -73,8 +73,18 @@ private enum class ContentType {
 }
 
 private sealed interface Route {
-  data object Licenses: Route
-  data object Settings: Route
+  @get:Composable
+  val title: String
+
+  data object Licenses: Route {
+    override val title
+      @Composable get() = stringResource(R.string.settings_legal_licenses)
+  }
+
+  data object Settings: Route {
+    override val title
+      @Composable get() = stringResource(R.string.settings)
+  }
 }
 
 @Composable
@@ -92,13 +102,6 @@ internal fun Settings(
     else
       topAppBarScrollBehavior.state.heightOffsetLimit
   )
-
-  // ideally, we'd use `navController.currentBackStackEntryAsState()`'s
-  // destination's label and set it according to the current route; however,
-  // in navigation-compose v2.10.2, changes to it seem to get lost in between
-  // compositions, and the displayed label remains outdated.
-  var currentLabel by rememberSaveable { mutableStateOf("") }
-
   var isFirstComposition by rememberSaveable { mutableStateOf(true) }
 
   LaunchedEffect(topAppBarHeightOffset) {
@@ -110,16 +113,22 @@ internal fun Settings(
     topBar = {
       LargeFlexibleTopAppBar(
         title = {
-          if (isFirstComposition)
-            Text(currentLabel)
-          else
-            AnimatedTextDiff(
-              currentLabel,
-              Modifier.fillMaxWidth(),
-              diffCleanupStrategy = DiffCleanupStrategy.Semantic,
-              enter = { _, _ -> fadeIn() + slideInVertically { it } },
-              exit = { _, _ -> fadeOut() + slideOutVertically { -it } }
-            )
+          backStack.lastOrNull()?.title?.let { title ->
+            if (isFirstComposition)
+              Text(title)
+            else
+              AnimatedTextDiff(
+                title,
+                Modifier.fillMaxWidth(),
+                diffCleanupStrategy = DiffCleanupStrategy.Semantic,
+                enter = { _, _ ->
+                  fadeIn() + slideInVertically { height -> height }
+                },
+                exit = { _, _ ->
+                  fadeOut() + slideOutVertically { height -> -height }
+                }
+              )
+          }
         },
         Modifier.animateContentSize(),
         navigationIcon = {
@@ -146,21 +155,15 @@ internal fun Settings(
       onBack = backStack::removeLastOrNull,
       entryProvider = entryProvider {
         entry<Route.Licenses> {
-          val label = stringResource(R.string.settings_legal_licenses)
           LaunchedEffect(Unit) { isTopAppBarExpanded = false }
-          LaunchedEffect(label) { currentLabel = label }
           Licenses(contentPadding = contentPadding)
         }
 
         entry<Route.Settings> {
-          val label = stringResource(R.string.settings)
-
           LaunchedEffect(Unit) {
             isTopAppBarExpanded = true
             isFirstComposition = false
           }
-
-          LaunchedEffect(label) { currentLabel = label }
 
           LazyColumn(
             Modifier.padding(
@@ -183,7 +186,7 @@ internal fun Settings(
             }
 
             spacing(Orientation.Vertical, DiasTheme.Spacing.xl)
-            item(contentType = ContentType.Authorship) { Authorship() }
+            item(contentType = ContentType.Authorship) { AuthorshipFooter() }
             spacing(
               Orientation.Vertical,
               contentPadding.calculateBottomPadding()
@@ -216,7 +219,7 @@ private fun LegalSection(
 }
 
 @Composable
-private fun Authorship(modifier: Modifier = Modifier) {
+private fun AuthorshipFooter(modifier: Modifier = Modifier) {
   val context = LocalContext.current
   val versionName = remember(context) {
     context
