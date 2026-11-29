@@ -38,7 +38,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.jeanbarrossilva.dias.R
 import com.jeanbarrossilva.dias.app.feature.settings.SettingsDefaults.Padding
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
-import java.util.Date
 
 @Composable
 internal fun PrivacyPolicy(modifier: Modifier = Modifier) =

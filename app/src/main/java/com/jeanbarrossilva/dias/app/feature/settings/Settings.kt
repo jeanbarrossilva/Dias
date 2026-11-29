@@ -76,7 +76,7 @@ import com.jeanbarrossilva.dias.app.ui.spacing
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
 
 private enum class ContentType {
-  Authorship,
+  Footer,
   Section
 }
 
@@ -139,7 +139,7 @@ private sealed interface Route {
         }
 
         spacing(Orientation.Vertical, DiasTheme.Spacing.xl)
-        item(contentType = ContentType.Authorship) { AuthorshipFooter() }
+        item(contentType = ContentType.Footer) { AuthorshipFooter() }
         spacing(Orientation.Vertical, contentPadding.calculateBottomPadding())
       }
     }
