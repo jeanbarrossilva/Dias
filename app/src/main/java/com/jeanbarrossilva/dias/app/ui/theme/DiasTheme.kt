@@ -109,6 +109,16 @@ object DiasTheme {
       .copy(fontSize = 14.sp, lineHeight = 18.sp),
   )
 
+  /**
+   * Set of values for an alpha channel that define the hierarchy of composables
+   * in Dias.
+   */
+  object Opacities {
+    /** Opacity of less prominent content. */
+    @Suppress("ConstPropertyName")
+    const val Secondary = .5f
+  }
+
   /** Icon pack of Dias. */
   object Icons {
     /** Denotes the addition of something (e.g., of an item to a list). */

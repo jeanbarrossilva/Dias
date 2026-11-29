@@ -95,9 +95,20 @@ private sealed interface Route {
     override fun Content(
       backStack: SnapshotStateList<Route>,
       contentPadding: PaddingValues,
-      onNavigationToPrivacyPolicy: () -> Unit,
       modifier: Modifier
     ) = Licenses(modifier, contentPadding)
+  }
+
+  data object PrivacyPolicy: Route {
+    override val title
+      @Composable get() = stringResource(R.string.settings_legal_privacy_policy)
+
+    @Composable
+    override fun Content(
+      backStack: SnapshotStateList<Route>,
+      contentPadding: PaddingValues,
+      modifier: Modifier
+    ) = PrivacyPolicy(modifier.padding(contentPadding))
   }
 
   data object Settings: Route {
@@ -108,7 +119,6 @@ private sealed interface Route {
     override fun Content(
       backStack: SnapshotStateList<Route>,
       contentPadding: PaddingValues,
-      onNavigationToPrivacyPolicy: () -> Unit,
       modifier: Modifier
     ) {
       LazyColumn(
@@ -124,7 +134,7 @@ private sealed interface Route {
         item(contentType = ContentType.Section) {
           LegalSection(
             onNavigationToLicenses = { backStack += Licenses },
-            onNavigationToPrivacyPolicy
+            onNavigationToPrivacyPolicy = { backStack += PrivacyPolicy }
           )
         }
 
@@ -139,17 +149,12 @@ private sealed interface Route {
   fun Content(
     backStack: SnapshotStateList<Route>,
     contentPadding: PaddingValues,
-    onNavigationToPrivacyPolicy: () -> Unit,
     modifier: Modifier = Modifier
   )
 }
 
 @Composable
-internal fun Settings(
-  onNavigationToPrivacyPolicy: () -> Unit,
-  onExit: () -> Unit,
-  modifier: Modifier = Modifier
-) {
+internal fun Settings(onExit: () -> Unit, modifier: Modifier = Modifier) {
   val backStack = remember { mutableStateListOf<Route>(Route.Settings) }
   var isFirstComposition by rememberSaveable { mutableStateOf(true) }
   val topAppBarScrollBehavior = exitUntilCollapsedScrollBehavior()
@@ -241,7 +246,6 @@ internal fun Settings(
             route.Content(
               backStack,
               contentPadding,
-              onNavigationToPrivacyPolicy,
               modifier
             )
           }
@@ -268,6 +272,17 @@ private fun LegalSection(
         ArrowForward
       }
     }
+
+    setting(
+      label = { Text(stringResource(R.string.settings_legal_privacy_policy)) },
+      onClick = onNavigationToPrivacyPolicy
+    ) {
+      icon(contentDescription = {
+        stringResource(R.string.settings_navigation_to_privacy_policy)
+      }) {
+        ArrowForward
+      }
+    }
   }
 }
 
@@ -284,7 +299,9 @@ private fun AuthorshipFooter(modifier: Modifier = Modifier) {
 
   Column(modifier.fillMaxWidth()) {
     CompositionLocalProvider(
-      LocalContentColor provides LocalContentColor.current.copy(alpha = .5f)
+      LocalContentColor provides LocalContentColor
+        .current
+        .copy(DiasTheme.Opacities.Secondary)
     ) {
       ProvideTextStyle(
         DiasTheme.Typography.labelMedium.copy(LocalContentColor.current)
@@ -312,5 +329,5 @@ private fun AuthorshipFooter(modifier: Modifier = Modifier) {
 @Composable
 @Preview
 private fun SettingsPreview() = DiasTheme {
-  Settings(onNavigationToPrivacyPolicy = {}, onExit = {})
+  Settings(onExit = {})
 }

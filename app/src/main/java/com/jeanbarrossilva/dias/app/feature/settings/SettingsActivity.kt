@@ -26,7 +26,7 @@ internal class SettingsActivity: ComponentActivity() {
     super.onCreate(savedInstanceState)
     setContent {
       DiasTheme {
-        Settings(onNavigationToPrivacyPolicy = {}, onExit = ::finish)
+        Settings(onExit = ::finish)
       }
     }
   }
