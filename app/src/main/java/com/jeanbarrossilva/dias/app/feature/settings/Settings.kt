@@ -29,10 +29,10 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
@@ -41,12 +41,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults.exitUntilCollapsedScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -62,6 +60,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.util.fastForEach
@@ -121,13 +120,15 @@ private sealed interface Route {
       contentPadding: PaddingValues,
       modifier: Modifier
     ) {
+      val layoutDirection = LocalLayoutDirection.current
+
       LazyColumn(
-        modifier.padding(
-          start = contentPadding
-            .calculateStartPadding(LocalLayoutDirection.current),
-          end = contentPadding
-            .calculateEndPadding(LocalLayoutDirection.current)
-        )
+        modifier
+          .padding(
+            start = contentPadding.calculateStartPadding(layoutDirection),
+            end = contentPadding.calculateEndPadding(layoutDirection)
+          )
+          .fillMaxSize()
       ) {
         spacing(Orientation.Vertical, contentPadding.calculateTopPadding())
 
@@ -297,37 +298,42 @@ private fun AuthorshipFooter(modifier: Modifier = Modifier) {
       ?: "v0.0"
   }
 
-  Column(modifier.fillMaxWidth()) {
-    CompositionLocalProvider(
-      LocalContentColor provides LocalContentColor
-        .current
-        .copy(DiasTheme.Opacities.Secondary)
-    ) {
-      ProvideTextStyle(
-        DiasTheme.Typography.labelMedium.copy(LocalContentColor.current)
+  Text(
+    buildAnnotatedString {
+      appendLine(versionName)
+      appendLine(stringResource(R.string.settings_authorship))
+      append(
+        stringResource(
+          R.string.settings_authorship_source_code_availability_prefix
+        )
+      )
+      append(' ')
+      withLink(
+        LinkAnnotation.Url("https://github.com/jeanbarrossilva/Dias")
       ) {
-        Text("${stringResource(R.string.app_name)}, $versionName")
-        Text(stringResource(R.string.settings_authorship))
-        Text(buildAnnotatedString {
-          append(
-            stringResource(
-              R.string.settings_authorship_source_code_availability_prefix
-            )
-              + ' '
-          )
-          withLink(
-            LinkAnnotation.Url("https://github.com/jeanbarrossilva/Dias")
-          ) {
-            append("GitHub")
-          }
-        })
+        append("GitHub")
       }
-    }
-  }
+    },
+    modifier.fillMaxWidth(),
+    color = LocalContentColor.current.copy(DiasTheme.Opacities.Secondary),
+    textAlign = TextAlign.Center,
+    style = DiasTheme.Typography.labelMedium
+  )
 }
 
 @Composable
 @Preview
-private fun SettingsPreview() = DiasTheme {
+private fun SettingsWithNavigationPreview() = DiasTheme {
   Settings(onExit = {})
+}
+
+@Composable
+@Preview
+private fun SettingsWithoutNavigationPreview() = DiasTheme {
+  Scaffold {
+    Route.Settings.Content(
+      backStack = remember(::mutableStateListOf),
+      contentPadding = it + PaddingValues(Padding)
+    )
+  }
 }
