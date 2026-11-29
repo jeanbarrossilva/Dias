@@ -20,6 +20,7 @@ import android.icu.text.DateFormat
 import android.icu.util.Calendar.NOVEMBER
 import android.icu.util.GregorianCalendar
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.rememberScrollState
@@ -66,7 +67,9 @@ internal fun PrivacyPolicy(modifier: Modifier = Modifier) =
         )
       }
     },
-    modifier.verticalScroll(rememberScrollState())
+    modifier
+      .fillMaxSize()
+      .verticalScroll(rememberScrollState())
   )
 
 @Composable
