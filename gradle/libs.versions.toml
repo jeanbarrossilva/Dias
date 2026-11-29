@@ -16,6 +16,7 @@
 android-appSearch = '1.1.0'
 android-compose = '1.13.0'
 android-gradle = '9.5.1'
+android-navigation3 = '1.2.2'
 android-room = '2.8.5'
 android-sdk-compile-major = '37'
 android-sdk-compile-minor = '1'
@@ -31,22 +32,27 @@ android-appSearch = { group = 'androidx.appsearch', name = 'appsearch', version.
 android-appSearch-compiler = { group = 'androidx.appsearch', name = 'appsearch-compiler', version.ref = 'android-appSearch' }
 android-appSearch-localStorage = { group = 'androidx.appsearch', name = 'appsearch-local-storage', version.ref = 'android-appSearch' }
 android-collection = { group = 'androidx.collection', name = 'collection', version = '1.7.0' }
-android-compose-ui-tooling = { group = 'androidx.compose.ui', name = 'ui-tooling', version.ref = 'android-compose' }
-android-compose-material-icons = { group = 'androidx.compose.material', name = 'material-icons-core', version = '1.7.8' }
+android-compose-animation-core = { group = 'androidx.compose.animation', name = 'animation-core', version.ref = 'android-compose' }
+android-compose-material-icons = { group = 'androidx.compose.material', name = 'material-icons-extended', version = '1.7.8' }
 android-compose-material3 = { group = 'androidx.compose.material3', name = 'material3', version = '1.5.0' }
+android-compose-ui-tooling = { group = 'androidx.compose.ui', name = 'ui-tooling', version.ref = 'android-compose' }
 android-constraintLayout = { group = 'androidx.constraintlayout', name = 'constraintlayout', version = '2.2.2' }
 android-material = { group = 'com.google.android.material', name = 'material', version = '1.14.0' }
+android-navigation3-runtime = { group = 'androidx.navigation3', name = 'navigation3-runtime', version.ref = 'android-navigation3' }
+android-navigation3-ui = { group = 'androidx.navigation3', name = 'navigation3-ui', version.ref = 'android-navigation3' }
 android-room-compiler = { group = 'androidx.room', name = 'room-compiler', version.ref = 'android-room' }
 android-room-runtime = { group = 'androidx.room', name = 'room-runtime', version.ref = 'android-room' }
 android-test = { group = 'androidx.test', name = 'core', version = '1.7.0' }
 android-test-espresso-core = { group = 'androidx.test.espresso', name = 'espresso-core', version.ref = 'android-test-espresso' }
 android-test-espresso-intents = { group = 'androidx.test.espresso', name = 'espresso-intents', version.ref = 'android-test-espresso' }
 android-tools-build-gradleApi = { group = 'com.android.tools.build', name = 'gradle-api', version.ref = 'android-gradle' }
+animatedTextDiff = { group = 'com.github.Aghajari', name = 'AnimatedTextDiff', version = 'a93862e57c' }
 assertJ = { group = 'org.assertj', name = 'assertj-core', version = '3.27.7' }
 guava = { group = 'com.google.guava', name = 'guava', version = '33.7.1-android' }
 javaDiffUtils = { group = 'io.github.java-diff-utils', name = 'java-diff-utils', version = '4.15' }
 jUnit4 = { group = 'junit', name = 'junit', version = '4.13.2' }
 jUnitParams = { group = 'pl.pragmatists', name = 'JUnitParams', version = '1.1.1' }
+kotlin-reflect = { group = 'org.jetbrains.kotlin', name = 'kotlin-reflect', version.ref = 'kotlin' }
 mockito = { group = 'org.mockito', name = 'mockito-core', version = '5.24.0' }
 robolectric = { group = 'org.robolectric', name = 'robolectric', version = '4.18.1' }
 
@@ -55,4 +61,5 @@ android-application = { id = 'com.android.application', version.ref = 'android-g
 android-compose = { id = 'org.jetbrains.kotlin.plugin.compose', version.ref = 'kotlin' }
 android-library = { id = 'com.android.library', version.ref = 'android-gradle' }
 kotlin-parcelize = { id = 'org.jetbrains.kotlin.plugin.parcelize', version.ref = 'kotlin' }
+kotlin-serialization = { id = 'org.jetbrains.kotlin.plugin.serialization', version.ref = 'kotlin' }
 ksp = { id = 'com.google.devtools.ksp', version = '2.3.10' }
