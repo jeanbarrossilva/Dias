@@ -23,7 +23,6 @@ import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -59,13 +58,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.util.fastRoundToInt
 import br.com.orcinus.orca.platform.autos.kit.top
 import br.com.orcinus.orca.platform.focus.rememberImmediateFocusRequester
 import com.jeanbarrossilva.dias.R
+import com.jeanbarrossilva.dias.app.feature.home.ui.HandleLabel
 import com.jeanbarrossilva.dias.app.feature.settings.SettingsActivity
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
 import com.jeanbarrossilva.dias.app.ui.theme.FloatingActionButton
@@ -203,17 +202,7 @@ private fun Home(
       ) {
         itemsIndexed(handles, key = { _, handle -> handle.label }) {
           index, handle ->
-          Text(
-            handle.label,
-            Modifier
-              .animateItem()
-              .clickable(interactionSource = null) {
-                launcher.context?.let(handle::launch)
-              },
-            textAlign = TextAlign.End,
-            style = DiasTheme.Typography.bodyMediumEmphasized
-          )
-
+          HandleLabel(launcher, handle, Modifier.animateItem())
           Spacer(
             if (index < handles.lastIndex)
               Modifier.height(DiasTheme.Spacing.s)
