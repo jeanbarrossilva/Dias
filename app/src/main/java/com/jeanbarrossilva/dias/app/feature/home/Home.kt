@@ -21,23 +21,22 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.imeNestedScroll
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
@@ -58,9 +57,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.util.fastRoundToInt
+import br.com.orcinus.orca.platform.autos.kit.top
 import br.com.orcinus.orca.platform.focus.rememberImmediateFocusRequester
 import com.jeanbarrossilva.dias.R
 import com.jeanbarrossilva.dias.app.feature.settings.SettingsActivity
@@ -137,47 +140,63 @@ private fun Home(
                   contentDescription = stringResource(R.string.home_search)
                 )
               }
-            is Mode.Search ->
-              BoxWithConstraints {
-                TextField(
-                  mode.query,
-                  onValueChange = { mode.query = it },
-                  Modifier
-                    .sharedBounds(
-                      rememberSharedContentState(ModeSwitchTransitionKey),
-                      this@AnimatedContent,
-                      resizeMode =
-                        SharedTransitionScope.ResizeMode.RemeasureToBounds
-                    )
-                    .padding(WindowInsets.ime.asPaddingValues())
-                    .clip(FloatingActionButton.Shape)
-                    .background(
-                      FloatingActionButton.containerBrush,
-                      FloatingActionButton.Shape
-                    )
-                    .padding(DiasTheme.Spacing.xs)
-                    .width(maxWidth - FloatingActionButton.Margin * 2)
-                    .focusRequester(rememberImmediateFocusRequester()),
-                  label = { Text(stringResource(R.string.home_search_hint)) },
-                  singleLine = true,
-                  shape = FloatingActionButton.Shape,
-                  colors = colors(
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    errorIndicatorColor = Color.Transparent
-                  )
-                )
+            is Mode.Search -> {
+              val density = LocalDensity.current
+              val fabMarginInPx = remember(density) {
+                with(density) {
+                  FloatingActionButton.Margin.roundToPx()
+                }
               }
+
+              // honestly: idk why we even have to multiply the margin.
+              // what is this extra padding of the IME?
+              // this factor is a magic number; a mere deduction of my own.
+              val yOffsetFactor by animateFloatAsState(
+                if (WindowInsets.isImeVisible) 2.35f else 1f
+              )
+
+              val shape = remember(FloatingActionButton.Shape::top)
+
+              TextField(
+                mode.query,
+                onValueChange = { mode.query = it },
+                Modifier
+                  .offset {
+                    IntOffset(
+                      x = fabMarginInPx,
+                      y = (fabMarginInPx * yOffsetFactor).fastRoundToInt()
+                    )
+                  }
+                  .sharedBounds(
+                    rememberSharedContentState(ModeSwitchTransitionKey),
+                    this@AnimatedContent,
+                    resizeMode =
+                      SharedTransitionScope.ResizeMode.RemeasureToBounds
+                  )
+                  .imePadding()
+                  .clip(shape)
+                  .background(FloatingActionButton.containerBrush, shape)
+                  .padding(DiasTheme.Spacing.s)
+                  .fillMaxWidth()
+                  .focusRequester(rememberImmediateFocusRequester()),
+                label = { Text(stringResource(R.string.home_search_hint)) },
+                singleLine = true,
+                shape = shape,
+                colors = colors(
+                  focusedContainerColor = Color.Transparent,
+                  unfocusedContainerColor = Color.Transparent,
+                  focusedIndicatorColor = Color.Transparent,
+                  unfocusedIndicatorColor = Color.Transparent,
+                  errorIndicatorColor = Color.Transparent
+                )
+              )
+            }
           }
         }
       }
     ) {
       LazyColumn(
-        Modifier
-          .imeNestedScroll()
-          .fillMaxSize(),
+        Modifier.fillMaxSize(),
         contentPadding = PaddingValues(end = DiasTheme.Spacing.l) + it,
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.End
