@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import br.com.orcinus.orca.platform.autos.kit.action.Hoverable
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
 import com.jeanbarrossilva.dias.launcher.Handle
 import com.jeanbarrossilva.dias.launcher.Launcher
@@ -32,14 +33,14 @@ internal fun HandleLabel(
   launcher: Launcher,
   handle: Handle,
   modifier: Modifier = Modifier
-) = Text(
-  handle.label,
-  modifier.clickable(interactionSource = null) {
-    launcher.context?.let(handle::launch)
-  },
-  textAlign = TextAlign.End,
-  style = DiasTheme.Typography.bodyMediumEmphasized
-)
+) = Hoverable {
+  Text(
+    handle.label,
+    modifier.clickable { launcher.context?.let(handle::launch) },
+    textAlign = TextAlign.End,
+    style = DiasTheme.Typography.bodyMediumEmphasized
+  )
+}
 
 @Composable
 @Preview
