@@ -42,9 +42,13 @@ import java.util.Objects;
 public final class LocalLauncher extends Launcher {
   private final HashSet<Handle> pins;
 
+  private static final int[] defaultPinIndices = new int[]{5, 6, 7, 8, 9, 10};
+
   public LocalLauncher(@NonNull final Context context) {
     super(context, Handle.createSamples());
-    this.pins = new HashSet<>();
+    this.pins = new HashSet<>(defaultPinIndices.length + 16);
+    for (final int index: defaultPinIndices)
+      this.pins.add(getBackingHandles()[index]);
   }
 
   @NonNull
