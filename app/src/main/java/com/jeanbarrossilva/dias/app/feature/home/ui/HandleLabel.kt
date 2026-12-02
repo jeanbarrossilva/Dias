@@ -16,34 +16,81 @@
 
 package com.jeanbarrossilva.dias.app.feature.home.ui
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import br.com.orcinus.orca.platform.autos.kit.action.Hoverable
+import androidx.compose.ui.unit.dp
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
 import com.jeanbarrossilva.dias.launcher.Handle
-import com.jeanbarrossilva.dias.launcher.Launcher
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun HandleLabel(
-  launcher: Launcher,
   handle: Handle,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier
-) = Hoverable {
-  Text(
-    handle.label,
-    modifier.clickable { launcher.context?.let(handle::launch) },
-    textAlign = TextAlign.End,
-    style = DiasTheme.Typography.bodyMediumEmphasized
-  )
+) {
+  val coroutineScope = rememberCoroutineScope()
+  val interactionSource = remember(::MutableInteractionSource)
+
+  BoxWithConstraints(modifier) {
+    Layout(content = {
+      Box(
+        Modifier
+          .size(maxWidth, maxHeight * 2)
+          .clip(RoundedCornerShape(8.dp))
+          .indication(interactionSource, LocalIndication.current)
+          .padding(DiasTheme.Spacing.m)
+      )
+    }) { measurables, constraints ->
+      layout(width = 0, height = 0) {
+        measurables
+          .single()
+          .measure(constraints)
+          .place(-42, -12)
+      }
+    }
+
+    Text(
+      handle.label,
+      Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+          val press = PressInteraction.Press(awaitFirstDown().position)
+          coroutineScope.launch { interactionSource.emit(press) }
+          waitForUpOrCancellation()
+          coroutineScope.launch {
+            interactionSource.emit(PressInteraction.Release(press))
+          }
+          onClick()
+        }
+      },
+      textAlign = TextAlign.End,
+      style = DiasTheme.Typography.bodyMediumEmphasized
+    )
+  }
 }
 
 @Composable
 @Preview
 private fun HandleLabelPreview() = DiasTheme {
-  HandleLabel(Launcher.local(LocalContext.current), Handle.sample)
+  HandleLabel(Handle.sample, onClick = {})
 }
