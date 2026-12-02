@@ -202,7 +202,12 @@ private fun Home(
       ) {
         itemsIndexed(handles, key = { _, handle -> handle.label }) {
           index, handle ->
-          HandleLabel(launcher, handle, Modifier.animateItem())
+          HandleLabel(
+            handle,
+            onClick = { launcher.context?.let(handle::launch) },
+            Modifier.animateItem()
+          )
+
           Spacer(
             if (index < handles.lastIndex)
               Modifier.height(DiasTheme.Spacing.s)
