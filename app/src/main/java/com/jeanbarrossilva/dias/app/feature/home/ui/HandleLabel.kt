@@ -53,7 +53,7 @@ internal fun HandleLabel(
   val interactionSource = remember(::MutableInteractionSource)
 
   BoxWithConstraints(modifier) {
-    Layout(content = {
+    Layout({
       Box(
         Modifier
           .size(maxWidth, maxHeight * 2)
@@ -76,11 +76,12 @@ internal fun HandleLabel(
         awaitEachGesture {
           val press = PressInteraction.Press(awaitFirstDown().position)
           coroutineScope.launch { interactionSource.emit(press) }
-          waitForUpOrCancellation()
+          val up = waitForUpOrCancellation()
           coroutineScope.launch {
             interactionSource.emit(PressInteraction.Release(press))
           }
-          onClick()
+          if (up != null)
+            onClick()
         }
       },
       textAlign = TextAlign.End,
