@@ -28,12 +28,14 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextAlign
@@ -47,6 +49,7 @@ import kotlinx.coroutines.launch
 internal fun HandleLabel(
   handle: Handle,
   onClick: () -> Unit,
+  onLongClick: () -> Unit,
   modifier: Modifier = Modifier
 ) {
   val coroutineScope = rememberCoroutineScope()
@@ -76,12 +79,19 @@ internal fun HandleLabel(
         awaitEachGesture {
           val press = PressInteraction.Press(awaitFirstDown().position)
           coroutineScope.launch { interactionSource.emit(press) }
-          val up = waitForUpOrCancellation()
-          coroutineScope.launch {
-            interactionSource.emit(PressInteraction.Release(press))
+          try {
+            val up = withTimeout(viewConfiguration.longPressTimeoutMillis) {
+              waitForUpOrCancellation()
+            }
+            if (up != null)
+              onClick()
+          } catch (_: PointerEventTimeoutCancellationException) {
+            onLongClick()
+          } finally {
+            coroutineScope.launch {
+              interactionSource.emit(PressInteraction.Release(press))
+            }
           }
-          if (up != null)
-            onClick()
         }
       },
       textAlign = TextAlign.End,
@@ -93,5 +103,7 @@ internal fun HandleLabel(
 @Composable
 @Preview
 private fun HandleLabelPreview() = DiasTheme {
-  HandleLabel(Handle.sample, onClick = {})
+  Surface(color = DiasTheme.Colors.background) {
+    HandleLabel(Handle.sample, onClick = {}, onLongClick = {})
+  }
 }

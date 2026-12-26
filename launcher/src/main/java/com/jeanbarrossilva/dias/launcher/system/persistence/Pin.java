@@ -34,6 +34,6 @@ public final class Pin {
   }
 
   public Handle toHandle(final Launcher launcher) {
-    return new Handle(id, launcher.label(id));
+    return new Handle(id, launcher.label(id), launcher.sizeInBytes(id));
   }
 }

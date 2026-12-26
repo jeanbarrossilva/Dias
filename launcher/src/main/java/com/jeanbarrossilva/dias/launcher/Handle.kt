@@ -23,52 +23,81 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
-import android.os.Parcel
+import android.icu.number.NumberFormatter
+import android.icu.number.NumberFormatter.UnitWidth.NARROW
+import android.icu.util.MeasureUnit.BYTE
+import android.icu.util.MeasureUnit.GIGABYTE
+import android.icu.util.MeasureUnit.MEGABYTE
+import android.icu.util.MeasureUnit.PETABYTE
+import android.icu.util.MeasureUnit.TERABYTE
 import android.os.Parcelable
 import androidx.annotation.VisibleForTesting
+import com.jeanbarrossilva.dias.launcher.Handle.Companion.queryAll
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
-import java.util.Objects.hash
+import java.nio.file.Files
+import java.util.Locale
+import kotlin.io.path.Path
 
 /**
  * Holds information about a user-visible, installed application.
  *
- * @property id Identifier of this handle. Consists of this handle's associated
- *   activity's flattened name.
+ * @property id  This handle's associated activity's flattened name.
  * @property label Localized text considered to be the name of the application.
+ * @property sizeInBytes Amount of bytes occupied by the application occupies in
+ *   memory.
  */
+@ConsistentCopyVisibility
 @Parcelize
-class Handle internal constructor(
+data class Handle internal constructor(
   @get:JvmName("getID") val id: String,
-  val label: String
+  val label: String,
+  val sizeInBytes: Long
 ): Comparable<Handle>, Parcelable {
   @IgnoredOnParcel
   private val intent =
     Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).setComponent(name())
 
-  constructor(parcel: Parcel): this(
-    id = checkNotNull(parcel.readString()) { "id" },
-    label = checkNotNull(parcel.readString()) { "" }
-  )
+  /** Name of this handle's package. */
+  val packageName
+    get() = id.substringBefore('/')
 
   @VisibleForTesting
   internal constructor(
     packageName: String,
     activityName: String,
-    label: String
-  ): this(id = "$packageName/$activityName", label)
+    label: String,
+    sizeInBytes: Long
+  ): this(id = "$packageName/$activityName", label, sizeInBytes)
 
-  override fun equals(other: Any?) =
-    other is Handle && id == other.id && label == other.label
+  override fun compareTo(other: Handle) =
+    if (id == other.id) 0 else label.compareTo(other.label)
 
-  override fun hashCode() = hash(id, label)
   override fun toString() = "$label ($id)"
-  override fun compareTo(other: Handle) = label.compareTo(other.label)
 
   /** Instantiates the name of the activity associated to this handle. */
   @VisibleForTesting
   fun name() = ComponentName.unflattenFromString(id)
 
+  /**
+   * Formats the amount of memory that the application associated to this handle
+   * occupies.
+   *
+   * @param locale Locale according to which the size will be formatted.
+   */
+  fun formatSize(locale: Locale): CharSequence {
+    val formatter = NumberFormatter.withLocale(locale).unitWidth(NARROW)
+    return if (sizeInBytes < MB_IN_B)
+      formatter.unit(BYTE).format(sizeInBytes)
+    else if (sizeInBytes < GB_IN_B)
+      formatter.unit(MEGABYTE).format(sizeInBytes / MB_IN_B)
+    else if (sizeInBytes < TB_IN_B)
+      formatter.unit(GIGABYTE).format(sizeInBytes / GB_IN_B)
+    else if (sizeInBytes < PB_IN_B)
+      formatter.unit(TERABYTE).format(sizeInBytes / TB_IN_B)
+    else
+      formatter.unit(PETABYTE).format(sizeInBytes / PB_IN_B)
+  }
   /**
    * Starts the activity associated to this handle.
    *
@@ -90,13 +119,19 @@ class Handle internal constructor(
 
     private const val QUERY_FLAGS = PackageManager.MATCH_ALL
 
+    private const val MB_IN_B = 1_000_000L
+    private const val GB_IN_B = 1_000_000_000L
+    private const val TB_IN_B = 1_000_000_000_000L
+    private const val PB_IN_B = 1_000_000_000_000_000L
+
     /** Instantiates handles for demonstration purposes.  */
     @JvmStatic
-    fun createSamples() = Array(size = 12) {
+    fun createSamples() = Array(size = 13) {
       Handle(
         packageName = "com.jeanbarrossilva.dias",
         activityName = "com.jeanbarrossilva.dias.Activity${it + 1}",
-        label = "App ${it + 1}"
+        label = "App ${it + 1}",
+        sizeInBytes = 2L * MB_IN_B * it + 1
       )
     }
 
@@ -136,19 +171,21 @@ class Handle internal constructor(
       resolveInfos: List<ResolveInfo>,
       destination: MutableMap<String, Handle>
     ) = resolveInfos
-      .mapNotNull { parse(packageManager, it.activityInfo) }
+      .mapNotNull { it.activityInfo.toHandle(packageManager) }
       .forEach { destination[it.id] = it }
-
-    @JvmStatic
-    private fun parse(
-      packageManager: PackageManager,
-      activityInfo: ActivityInfo?
-    ): Handle? {
-      return Handle(
-        activityInfo?.packageName ?: return null,
-        activityInfo.name ?: return null,
-        label = activityInfo.loadLabel(packageManager).toString()
-      )
-    }
   }
+}
+
+private fun ActivityInfo.toHandle(packageManager: PackageManager): Handle? {
+  return Handle(
+    packageName ?: return null,
+    name ?: return null,
+    label = loadLabel(packageManager).toString(),
+    sizeInBytes =
+      @Suppress("UNCHECKED_CAST")
+      (applicationInfo.splitPublicSourceDirs.orEmpty() as Array<String>)
+        .plus(applicationInfo.publicSourceDir)
+        .map(::Path)
+        .sumOf(Files::size)
+  )
 }
