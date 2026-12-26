@@ -24,7 +24,6 @@ android-sdk-min = '36'
 android-test-espresso = '3.7.0'
 java = '21'
 kotlin = '2.4.21'
-unitSystems = '2.2.1'
 
 [libraries]
 agrona = { group = 'org.agrona', name = 'agrona', version = '2.6.1' }
