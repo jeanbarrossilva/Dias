@@ -141,7 +141,8 @@ public final class InstallationDiffTests {
   }
 
   private static Handle generateHandle() {
-    return new Handle(/* id = */    UUID.randomUUID().toString(),
-                      /* label = */ UUID.randomUUID().toString());
+    return new Handle(/* id = */          UUID.randomUUID().toString(),
+                      /* label = */       UUID.randomUUID().toString(),
+                      /* sizeInBytes = */ 2_000_000);
   }
 }

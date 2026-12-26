@@ -277,6 +277,19 @@ public abstract class Launcher implements Closeable {
   }
 
   /**
+   * Returns the size of the handle identified by the given ID, in bytes.
+   *
+   * @param id ID of the handle whose size will be returned.
+   * @throws HandleNotFoundException If the handle doesn't belong to this
+   *   launcher.
+   */
+  @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+  public final long sizeInBytes(final String id)
+    throws HandleNotFoundException {
+    return get(id).getSizeInBytes();
+  }
+
+  /**
    * Pins the given unpinned handle.
    *
    * @param id ID of the handle to be pinned.

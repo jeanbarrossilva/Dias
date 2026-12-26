@@ -20,7 +20,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.Icons as MaterialIcons
 import androidx.compose.material.icons.automirrored.rounded.ArrowRight
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ColorScheme
@@ -38,7 +40,7 @@ import com.jeanbarrossilva.dias.app.ui.SpaceGrotesk
 object DiasTheme {
   private val DefaultFontFamily = FontFamily.SpaceGrotesk
   private val DefaultTypography: Typography = Typography(DefaultFontFamily)
-  private val OutlineColor = Color(0xff0e0e0e)
+  private val OutlineColor = Color(0xff2b2b2b)
 
   /** Color scheme of Dias. */
   val Colors = ColorScheme(
@@ -53,8 +55,8 @@ object DiasTheme {
     onSecondaryContainer = Color.Unspecified,
     tertiary = Color.Unspecified,
     onTertiary = Color.Unspecified,
-    tertiaryContainer = Color.Unspecified,
-    onTertiaryContainer = Color.Unspecified,
+    tertiaryContainer = Color(0xff1f1f1f),
+    onTertiaryContainer = Color.White,
     background = Color.Black,
     onBackground = Color.White,
     surface = Color.Unspecified,
@@ -66,8 +68,8 @@ object DiasTheme {
     inverseOnSurface = Color.Unspecified,
     error = Color.Unspecified,
     onError = Color.Unspecified,
-    errorContainer = Color.Unspecified,
-    onErrorContainer = Color.Unspecified,
+    errorContainer = Color(0xff3a2220),
+    onErrorContainer = Color(0xfff2b8b5),
     outline = OutlineColor,
     outlineVariant = OutlineColor,
     scrim = Color.Unspecified,
@@ -76,7 +78,7 @@ object DiasTheme {
     surfaceContainer = Color(0xff1a1a1a),
     surfaceContainerHigh = Color.Unspecified,
     surfaceContainerHighest = Color.Unspecified,
-    surfaceContainerLow = Color.Unspecified,
+    surfaceContainerLow = Color(0xff121212),
     surfaceContainerLowest = Color.Unspecified,
     primaryFixed = Color.Unspecified,
     primaryFixedDim = Color.Unspecified,
@@ -97,6 +99,9 @@ object DiasTheme {
     DefaultFontFamily,
     displaySmall = DefaultTypography
       .displaySmall
+      .copy(fontWeight = FontWeight.ExtraBold),
+    bodyLargeEmphasized = DefaultTypography
+      .bodyLargeEmphasized
       .copy(fontWeight = FontWeight.ExtraBold),
     bodyMediumEmphasized = DefaultTypography
       .bodyMediumEmphasized
@@ -130,8 +135,14 @@ object DiasTheme {
     /** Denotes an initial page or state. */
     val Home = MaterialIcons.Rounded.Home
 
+    /** Denotes information regarding something. */
+    val Info = MaterialIcons.Rounded.Info
+
     /** Denotes a relation between two concepts. */
     val Link = MaterialIcons.Rounded.Link
+
+    /** Denotes the deletion of an element. */
+    val Removal = MaterialIcons.Rounded.Delete
 
     /** Denotes a return to a previous context. */
     val Return = MaterialIcons.AutoMirrored.Rounded.ArrowBack

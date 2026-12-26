@@ -16,11 +16,16 @@
 
 package com.jeanbarrossilva.dias.app.feature.home
 
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.net.toUri
 import com.jeanbarrossilva.dias.app.Dias.requireLauncher
+import com.jeanbarrossilva.dias.app.feature.settings.SettingsActivity
 import com.jeanbarrossilva.dias.app.ui.theme.DiasTheme
+import com.jeanbarrossilva.dias.app.util.intentOf
 
 internal class HomeActivity: ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,7 +34,22 @@ internal class HomeActivity: ComponentActivity() {
     launcher.pin(launcher.handles[0].id)
     setContent {
       DiasTheme {
-        Home(this, launcher)
+        Home(
+          launcher,
+          onNavigationToInfo = {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+              .setData("package:${it.packageName}".toUri())
+              .let(::startActivity)
+          },
+          onNavigationToSettings = {
+            startActivity(intentOf<SettingsActivity>(this))
+          },
+          onUninstallation = {
+            Intent(Intent.ACTION_DELETE)
+              .setData("package:${it.packageName}".toUri())
+              .let(::startActivity)
+          }
+        )
       }
     }
   }

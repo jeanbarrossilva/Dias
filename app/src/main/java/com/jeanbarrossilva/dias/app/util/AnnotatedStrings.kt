@@ -6,6 +6,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.withLink
 
 /**
@@ -23,4 +24,25 @@ internal fun AnnotatedString.Builder.appendWithLink(
   linkInteractionListener: LinkInteractionListener? = null
 ) = withLink(LinkAnnotation.Url(url, styles, linkInteractionListener)) {
   append(url)
+}
+
+/**
+ * Applies both paragraph and span styles of the given text style to the text
+ * to be appended until a call to [popTextStyle].
+ *
+ * @param textStyle Text style to be pushed.
+ */
+internal fun AnnotatedString.Builder.pushTextStyle(textStyle: TextStyle) {
+  pushStyle(textStyle.toParagraphStyle())
+  pushStyle(textStyle.toSpanStyle())
+}
+
+/**
+ * Ends the text style pushed previously.
+ *
+ * @see pushTextStyle
+ */
+internal fun AnnotatedString.Builder.popTextStyle() {
+  pop()
+  pop()
 }

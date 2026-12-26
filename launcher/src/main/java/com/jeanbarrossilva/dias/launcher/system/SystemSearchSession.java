@@ -113,6 +113,9 @@ public final class SystemSearchSession extends SearchSession {
     public final String normalizedLabel;
 
     @Document.LongProperty
+    public final long sizeInBytes;
+
+    @Document.LongProperty
     public final long index;
 
     private static final String NAMESPACE = "dias";
@@ -123,6 +126,7 @@ public final class SystemSearchSession extends SearchSession {
         handle.getID(),
         handle.getLabel(),
         normalize(handle.getLabel()),
+        handle.getSizeInBytes(),
         index
       );
     }
@@ -132,17 +136,19 @@ public final class SystemSearchSession extends SearchSession {
       final String id,
       final String exactLabel,
       final String normalizedLabel,
+      final long sizeInBytes,
       final long index
     ) {
       this.namespace = namespace;
       this.id = id;
       this.exactLabel = exactLabel;
       this.normalizedLabel = normalizedLabel;
+      this.sizeInBytes = sizeInBytes;
       this.index = index;
     }
 
     public Handle toHandle() {
-      return new Handle(id, exactLabel);
+      return new Handle(id, exactLabel, sizeInBytes);
     }
   }
 
