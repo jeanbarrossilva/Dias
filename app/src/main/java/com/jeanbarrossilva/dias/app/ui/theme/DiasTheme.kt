@@ -61,7 +61,7 @@ object DiasTheme {
     onBackground = Color.White,
     surface = Color.Unspecified,
     onSurface = Color.White,
-    surfaceVariant = Color(0xff3e3e3e),
+    surfaceVariant = Color.Unspecified,
     onSurfaceVariant = Color(0xffe0e0e0),
     surfaceTint = Color.Unspecified,
     inverseSurface = Color.Unspecified,
