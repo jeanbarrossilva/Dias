@@ -148,9 +148,12 @@ data class Handle internal constructor(
       Map<String, Handle> {
       val resolveInfos =
         packageManager.queryIntentActivities(intent, QUERY_FLAGS)
-      return TreeValueSortedMap
-        .createWithNaturalOrder<String, Handle>()
-        .apply { queryAll(packageManager, resolveInfos, this) }
+      return if (resolveInfos.isNotEmpty())
+        TreeValueSortedMap
+          .createWithNaturalOrder<String, Handle>()
+          .apply { queryAll(packageManager, resolveInfos, this) }
+      else
+        emptyMap()
     }
 
     @JvmStatic
