@@ -33,6 +33,7 @@ import android.icu.util.MeasureUnit.TERABYTE
 import android.os.Parcelable
 import androidx.annotation.VisibleForTesting
 import com.jeanbarrossilva.dias.launcher.Handle.Companion.queryAll
+import ghidra.generic.util.datastruct.TreeValueSortedMap
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import java.nio.file.Files
@@ -70,9 +71,7 @@ data class Handle internal constructor(
     sizeInBytes: Long
   ): this(id = "$packageName/$activityName", label, sizeInBytes)
 
-  override fun compareTo(other: Handle) =
-    if (id == other.id) 0 else label.compareTo(other.label)
-
+  override fun compareTo(other: Handle) = label.compareTo(other.label)
   override fun toString() = "$label ($id)"
 
   /** Instantiates the name of the activity associated to this handle. */
@@ -146,12 +145,15 @@ data class Handle internal constructor(
 
     @JvmStatic
     fun queryAll(packageManager: PackageManager, intent: Intent):
-      MutableMap<String, Handle> {
+      Map<String, Handle> {
       val resolveInfos =
         packageManager.queryIntentActivities(intent, QUERY_FLAGS)
-      return HashMap<String, Handle>(resolveInfos.size).apply {
-        queryAll(packageManager, resolveInfos, this)
-      }
+      return if (resolveInfos.isNotEmpty())
+        TreeValueSortedMap
+          .createWithNaturalOrder<String, Handle>()
+          .apply { queryAll(packageManager, resolveInfos, this) }
+      else
+        emptyMap()
     }
 
     @JvmStatic

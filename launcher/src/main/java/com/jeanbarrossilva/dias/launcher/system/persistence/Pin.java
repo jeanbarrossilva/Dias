@@ -29,8 +29,16 @@ public final class Pin {
   @PrimaryKey
   public final String id;
 
-  Pin(final String id) {
+  @NonNull
+  public final String label;
+
+  Pin(@NonNull final Handle handle) {
+    this(handle.getID(), handle.getLabel());
+  }
+
+  Pin(@NonNull final String id, @NonNull final String label) {
     this.id = id;
+    this.label = label;
   }
 
   public Handle toHandle(final Launcher launcher) {

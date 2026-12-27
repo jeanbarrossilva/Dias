@@ -53,21 +53,83 @@ internal enum class License(
       append(").")
     })
   ),
-  ASSERTJ(
-    title = "AssertJ",
+  BLUEGOSLING(
+    title = "Ghidra",
     notices = listOf(buildAnnotatedString {
-      appendLine("AssertJ")
-      appendLine("Copyright 2012–2025 the original author or authors.")
+      appendLine("Ghidra")
       appendLine()
-      appendLine("This product includes software developed at")
-      append("- ")
-      appendWithLink("https://code.google.com/archive/p/java-diff-utils/")
-      appendLine(" (project under the Apache License 2.0)")
-      append("- ")
-      appendWithLink("https://github.com/jdereg/java-util")
+      append(
+        "This product includes software developed at National Security Agency ("
+      )
+      appendWithLink("https://www.nsa.gov")
+      appendLine(')')
+      appendLine()
       appendLine(
-        " - the DeepEquals feature inspired our recursive comparison " +
-          "(project under Apache License 2.0)"
+        "Portions of this product were created by the U.S. Government and " +
+          "not subject to U.S. copyright protections under 17 U.S.C."
+      )
+      appendLine()
+      appendLine(
+        "The remaining portions are copyright their respective authors and " +
+          "have been contributed under the terms of one or more open source " +
+          "licenses, and made available to you under the terms of those " +
+          "licenses. (See LICENSE)"
+      )
+      repeat(4) { appendLine() }
+      appendLine("Licensing Intent")
+      appendLine()
+      appendLine(
+        "The intent is that this software and documentation (\"Project\") " +
+          "should be treated as if it is licensed under the license " +
+          "associated with the Project (\"License\") in the LICENSE file. " +
+          "However, because we are part of the United States (U.S.) Federal " +
+          "Government, it is not that simple."
+      )
+      appendLine()
+      appendLine(
+        "The portions of this Project written by U.S. Federal Government " +
+          "employees within the scope of their federal employment are " +
+          "ineligible for copyright protection in the U.S.; this is " +
+          "generally understood to mean that these portions of the Project " +
+          "are placed in the public domain."
+      )
+      appendLine()
+      appendLine(
+        "In countries where copyright protection is available (which does " +
+          "not include the U.S.), contributions made by U.S. Federal " +
+          "Government employees are released under the License. Merged " +
+          "contributions from private contributors are released under the " +
+          "License."
+      )
+      appendLine()
+      appendLine(
+        "The Ghidra software is released under the Apache License, Version " +
+          "2.0 (\"Apache 2.0\")."
+      )
+      appendLine()
+      appendLine(
+        "In addition, each module may contain numerous 3rd party components " +
+          "(libraries, icons, etc.) that each have their own license which " +
+          "is compatible with Apache 2.0. Each module has a LICENSE.txt file " +
+          "that lists each license used in that module and the 3rd party " +
+          "files that fall under that license. The license files for each " +
+          "license used by Ghidra can be found in the licenses directory at " +
+          "the installation root."
+      )
+      appendLine()
+      appendLine(
+        "Also, in the GPL directory, there are several stand-alone support " +
+          "programs that are released using the GPL 3 license.  Ghidra " +
+          "executes these programs as needed and parses the output to get " +
+          "the desired results. There is a licenses directory under the GPL " +
+          "directory that has the GPL license files."
+      )
+      appendLine()
+      appendLine(
+        "Consistent with the inbound=outbound model, contributions to any " +
+          "module must be made available, by the contributor, under the " +
+          "applicable license(s). Please read the Legal section of the " +
+          "CONTRIBUTING.md guide."
       )
     })
   ),
@@ -92,18 +154,19 @@ private fun buildApache2Notice(years: IntRange, holder: String) =
     appendLine(" $holder")
     appendLine()
     appendLine(
-      "Licensed under the Apache License, Version 2.0 (the \"License\"); " +
-        "you may not use this file except in compliance with the " +
-        "License. You may obtain a copy of the License at"
+      "Licensed under the Apache License, Version 2.0 (the \"License\"); you " +
+        "may not use this file except in compliance with the License. You " +
+        "may obtain a copy of the License at"
     )
     appendLine()
     appendWithLink(APACHE_2_URL)
     appendLine()
+    appendLine()
     appendLine(
-      "Unless required by applicable law or agreed to in writing, " +
-        "software distributed under the License is distributed on an " +
-        "\"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, " +
-        "either express or implied. See the License for the specific " +
-        "language governing permissions and limitations under the License."
+      "Unless required by applicable law or agreed to in writing, software " +
+        "distributed under the License is distributed on an \"AS IS\" BASIS, " +
+        "WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or " +
+        "implied. See the License for the specific language governing " +
+        "permissions and limitations under the License."
     )
   }

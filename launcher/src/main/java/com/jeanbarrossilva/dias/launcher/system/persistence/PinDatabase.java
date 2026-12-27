@@ -25,27 +25,24 @@ import androidx.room.RoomDatabase;
 import static java.lang.Math.toIntExact;
 import static java.util.Arrays.stream;
 
+import com.jeanbarrossilva.dias.launcher.Handle;
+
 @Database(entities = {Pin.class}, exportSchema = false, version = 1)
 public abstract class PinDatabase extends RoomDatabase {
   @androidx.room.Dao
   public abstract static class Dao {
     Dao() {}
 
-    @Query("SELECT * FROM pins ORDER BY id")
+    @Query("SELECT * FROM pins ORDER BY label")
     public abstract Pin[] selectAll();
 
-    @Query("SELECT id FROM pins ORDER BY id")
+    @Query("SELECT id FROM pins ORDER BY label")
     public abstract String[] selectAllIDs();
 
     @Query("SELECT COUNT(*) FROM pins")
     public abstract int count();
 
-    @Query("""
-      SELECT * FROM pins
-      WHERE NOT EXISTS (
-        SELECT 1 FROM pins
-        WHERE id IN (:ids)
-      )""")
+    @Query("SELECT id FROM pins WHERE id NOT IN (:ids)")
     public abstract String[] diff(final String... ids);
 
     @Query("""
@@ -56,12 +53,12 @@ public abstract class PinDatabase extends RoomDatabase {
       END""")
     public abstract boolean isPinned(final String id);
 
-    public final boolean insert(final String id) {
-      final var pin = new Pin(id);
+    public final boolean insert(final String id, final String label) {
+      final var pin = new Pin(id, label);
       return insert(pin).length > 0;
     }
 
-    public final int insert(final String... ids) {
+    public final int insert(final Handle... ids) {
       final var pins = stream(ids).map(Pin::new).toArray(Pin[]::new);
       return toIntExact(stream(insert(pins)).filter(n -> n >= 0).count());
     }
