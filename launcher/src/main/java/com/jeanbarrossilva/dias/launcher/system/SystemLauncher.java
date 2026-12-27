@@ -121,11 +121,16 @@ public final class SystemLauncher extends Launcher {
   protected boolean onPinning(@NonNull Pinning pinning) {
     final IntHashSet.IntIterator handleIndexIterator =
       pinning.indices().iterator();
-    final var ids = new String[pinning.indices().size()];
-    for (int index = 0; index < ids.length; index++)
-      ids[index] = getBackingHandles()[handleIndexIterator.nextValue()].getID();
+    final var handles = new Handle[pinning.indices().size()];
+    final var ids = new String[handles.length];
+    for (int index = 0; index < pinning.indices().size(); index++) {
+      final Handle handle =
+        getBackingHandles()[handleIndexIterator.nextValue()];
+      handles[index] = handle;
+      ids[index] = handle.getID();
+    }
     return (pinning.arePinned()
-      ? getPinDao().insert(ids)
+      ? getPinDao().insert(handles)
       : getPinDao().delete(ids)) > 0;
   }
 

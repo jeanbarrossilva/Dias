@@ -11,11 +11,12 @@ import androidx.annotation.RestrictTo;
 
 import com.jeanbarrossilva.dias.launcher.Handle;
 
-import java.util.HashMap;
 import java.util.function.Consumer;
 
 import static java.lang.Math.abs;
 import static java.util.Arrays.binarySearch;
+
+import ghidra.generic.util.datastruct.TreeValueSortedMap;
 
 public class InstallationChangeReceiver extends BroadcastReceiver {
   private final Handle[] handles;
@@ -46,8 +47,8 @@ public class InstallationChangeReceiver extends BroadcastReceiver {
     final String[] packageNames = packageManager.getPackagesForUid(packageUid);
     if (packageNames == null)
       return;
-    final var queriedHandleMap =
-      new HashMap<String, Handle>(/* initialCapacity = */ packageNames.length);
+    final TreeValueSortedMap<String, Handle> queriedHandleMap =
+      TreeValueSortedMap.createWithNaturalOrder();
     final Intent queryIntent = Handle.createQueryIntent();
     for (final String packageName: packageNames)
       Handle.queryAll(
