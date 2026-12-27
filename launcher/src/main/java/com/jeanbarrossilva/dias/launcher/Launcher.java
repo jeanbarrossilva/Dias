@@ -66,8 +66,8 @@ public abstract class Launcher implements Closeable {
   /// the actual apps installed on the device; or ones to sample, potentially
   /// nonexistent apps, for demonstration purposes.
   ///
-  /// @see Fetch
-  /// @see Sample
+  /// @see fetch()
+  /// @see sample()
   public static sealed abstract class SetupStrategy
     permits SetupStrategy.Fetch, SetupStrategy.Sample {
     private static final class Fetch extends SetupStrategy {
