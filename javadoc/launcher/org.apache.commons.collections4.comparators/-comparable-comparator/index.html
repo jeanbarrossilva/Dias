@@ -1,0 +1,423 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ComparableComparator</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Dias
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":launcher/release">release</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":launcher/release" data-filter=":launcher/release">
+                                <span class="checkbox--icon"></span>
+                                release
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Dias
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="launcher::org.apache.commons.collections4.comparators/ComparableComparator///PointingToDeclaration//-1806149672">
+  <div class="breadcrumbs"><a href="../../index.html">launcher</a><span class="delimiter">/</span><a href="../index.html">org.apache.commons.collections4.comparators</a><span class="delimiter">/</span><span class="current">ComparableComparator</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Comparable</span><wbr><span><span>Comparator</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">ComparableComparator</a><span class="token operator">&lt;</span><a href="index.html">E</a><span class="token operator"> : </span><a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html">E</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator">&gt;</span> : <a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html">E</a><span class="token operator">&gt; </span>, <a href="https://developer.android.com/reference/kotlin/java/io/Serializable.html">Serializable</a></div><p class="paragraph">A <a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a> that compares <a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a> objects. </p><p class="paragraph"> This Comparator is useful, for example, for enforcing the natural order in custom implementations of <a href="https://developer.android.com/reference/kotlin/java/util/SortedSet.html">SortedSet</a> and <a href="https://developer.android.com/reference/kotlin/java/util/SortedMap.html">SortedMap</a>. </p><p class="paragraph"> Note: In the 2.0 and 2.1 releases of Commons Collections, this class would throw a <a href="https://developer.android.com/reference/kotlin/java/lang/ClassCastException.html">ClassCastException</a> if either of the arguments to <a href="compare.html">compare</a> compare} were <code class="lang-java">null</code>, not <a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a>, or for which <a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html#compareto">compareTo</a> gave inconsistent results. This is no longer the case. See <a href="compare.html">compare</a> compare} for details. </p><span class="kdoc-tag"><h4 class="">Since</h4><p class="paragraph">2.0</p></span><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>&lt;E&gt;</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The type of objects compared by this comparator</p></div></div></div></div></div><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://developer.android.com/reference/kotlin/java/util/Collections.html#reverseorder"><span><span>Collections</span></span></a></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="1657386771%2FConstructors%2F-1806149672" anchor-label="ComparableComparator" id="1657386771%2FConstructors%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-comparable-comparator.html"><span>Comparable</span><wbr><span><span>Comparator</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1657386771%2FConstructors%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief ">Constructor whose use should be avoided.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Companion properties</h2>
+        <div class="table"><a data-name="1265919985%2FProperties%2F-1806149672" anchor-label="INSTANCE" id="1265919985%2FProperties%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-n-s-t-a-n-c-e.html"><span><span>INSTANCE</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1265919985%2FProperties%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-n-s-t-a-n-c-e.html">INSTANCE</a><span class="token operator">: </span><a href="index.html">ComparableComparator</a></div><div class="brief ">The singleton instance.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Companion functions</h2>
+        <div class="table"><a data-name="2003826774%2FFunctions%2F-1806149672" anchor-label="comparableComparator" id="2003826774%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="comparable-comparator.html"><span>comparable</span><wbr><span><span>Comparator</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2003826774%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="comparable-comparator.html">E</a><span class="token operator"> : </span><a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="comparable-comparator.html">E</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator">&gt; </span><a href="comparable-comparator.html"><span class="token function">comparableComparator</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">ComparableComparator</a><span class="token operator">&lt;</span><a href="comparable-comparator.html">E</a><span class="token operator">&gt;</span></div><div class="brief ">Gets the singleton instance of a ComparableComparator.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-872004359%2FFunctions%2F-1806149672" anchor-label="comparing" id="-872004359%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-872004359%2FFunctions%2F-1806149672"><span><span>comparing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-872004359%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-872004359%2FFunctions%2F-1806149672">T</a><span class="token punctuation">, </span><a href="index.html#-872004359%2FFunctions%2F-1806149672">U</a><span class="token operator"> : </span><a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#-872004359%2FFunctions%2F-1806149672">U</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator">&gt; </span><a href="index.html#-872004359%2FFunctions%2F-1806149672"><span class="token function">comparing</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><span class="token punctuation">(</span><span class="token keyword">in </span><a href="index.html#-872004359%2FFunctions%2F-1806149672">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword">out </span><a href="index.html#-872004359%2FFunctions%2F-1806149672">U</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#-872004359%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="124164083%2FFunctions%2F-1806149672" anchor-label="comparingDouble" id="124164083%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#124164083%2FFunctions%2F-1806149672"><span>comparing</span><wbr><span><span>Double</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="124164083%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#124164083%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt; </span><a href="index.html#124164083%2FFunctions%2F-1806149672"><span class="token function">comparingDouble</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/function/ToDoubleFunction.html">ToDoubleFunction</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#124164083%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#124164083%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-711626409%2FFunctions%2F-1806149672" anchor-label="comparingInt" id="-711626409%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-711626409%2FFunctions%2F-1806149672"><span>comparing</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-711626409%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-711626409%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt; </span><a href="index.html#-711626409%2FFunctions%2F-1806149672"><span class="token function">comparingInt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/function/ToIntFunction.html">ToIntFunction</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#-711626409%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#-711626409%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2084035347%2FFunctions%2F-1806149672" anchor-label="comparingLong" id="2084035347%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#2084035347%2FFunctions%2F-1806149672"><span>comparing</span><wbr><span><span>Long</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2084035347%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#2084035347%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt; </span><a href="index.html#2084035347%2FFunctions%2F-1806149672"><span class="token function">comparingLong</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/function/ToLongFunction.html">ToLongFunction</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#2084035347%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#2084035347%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-734692125%2FFunctions%2F-1806149672" anchor-label="naturalOrder" id="-734692125%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-734692125%2FFunctions%2F-1806149672"><span>natural</span><wbr><span><span>Order</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-734692125%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-734692125%2FFunctions%2F-1806149672">T</a><span class="token operator"> : </span><a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#-734692125%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator">&gt; </span><a href="index.html#-734692125%2FFunctions%2F-1806149672"><span class="token function">naturalOrder</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#-734692125%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1944478098%2FFunctions%2F-1806149672" anchor-label="nullsFirst" id="-1944478098%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1944478098%2FFunctions%2F-1806149672"><span>nulls</span><wbr><span><span>First</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1944478098%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-1944478098%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt; </span><a href="index.html#-1944478098%2FFunctions%2F-1806149672"><span class="token function">nullsFirst</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">comparator<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#-1944478098%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#-1944478098%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1533887812%2FFunctions%2F-1806149672" anchor-label="nullsLast" id="-1533887812%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1533887812%2FFunctions%2F-1806149672"><span>nulls</span><wbr><span><span>Last</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1533887812%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-1533887812%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt; </span><a href="index.html#-1533887812%2FFunctions%2F-1806149672"><span class="token function">nullsLast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">comparator<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#-1533887812%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#-1533887812%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1127467676%2FFunctions%2F-1806149672" anchor-label="reverseOrder" id="1127467676%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1127467676%2FFunctions%2F-1806149672"><span>reverse</span><wbr><span><span>Order</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1127467676%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#1127467676%2FFunctions%2F-1806149672">T</a><span class="token operator"> : </span><a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html#1127467676%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator">&gt; </span><a href="index.html#1127467676%2FFunctions%2F-1806149672"><span class="token function">reverseOrder</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="index.html#1127467676%2FFunctions%2F-1806149672">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="640877353%2FFunctions%2F-1806149672" anchor-label="compare" id="640877353%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compare.html"><span><span>compare</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="640877353%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="compare.html"><span class="token function">compare</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">obj1<span class="token operator">: </span><a href="index.html">E</a><span class="token punctuation">, </span></span><span class="parameter ">obj2<span class="token operator">: </span><a href="index.html">E</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief ">Compare the two <a href="https://developer.android.com/reference/kotlin/java/lang/Comparable.html">Comparable</a> arguments.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1789372111%2FFunctions%2F-1806149672" anchor-label="equals" id="-1789372111%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1789372111%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">object<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief ">Returns <code class="lang-java">true</code> iff <em>that</em> Object is a <a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a> whose ordering is known to be equivalent to mine.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1090558008%2FFunctions%2F-1806149672" anchor-label="hashCode" id="-1090558008%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1090558008%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief ">Implement a hash code for this comparator that is consistent with <a href="equals.html">equals</a>.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="208665987%2FFunctions%2F-1806149672" anchor-label="reversed" id="208665987%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#208665987%2FFunctions%2F-1806149672"><span><span>reversed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="208665987%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#208665987%2FFunctions%2F-1806149672"><span class="token function">reversed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-550841764%2FFunctions%2F-1806149672" anchor-label="thenComparing" id="-550841764%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-550841764%2FFunctions%2F-1806149672"><span>then</span><wbr><span><span>Comparing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-550841764%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#-550841764%2FFunctions%2F-1806149672"><span class="token function">thenComparing</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1235555955%2FFunctions%2F-1806149672" anchor-label="thenComparingDouble" id="-1235555955%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1235555955%2FFunctions%2F-1806149672"><span>then</span><wbr><span>Comparing</span><wbr><span><span>Double</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1235555955%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#-1235555955%2FFunctions%2F-1806149672"><span class="token function">thenComparingDouble</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/function/ToDoubleFunction.html">ToDoubleFunction</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="236868017%2FFunctions%2F-1806149672" anchor-label="thenComparingInt" id="236868017%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#236868017%2FFunctions%2F-1806149672"><span>then</span><wbr><span>Comparing</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="236868017%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#236868017%2FFunctions%2F-1806149672"><span class="token function">thenComparingInt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/function/ToIntFunction.html">ToIntFunction</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1011768109%2FFunctions%2F-1806149672" anchor-label="thenComparingLong" id="1011768109%2FFunctions%2F-1806149672" data-filterable-set=":launcher/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":launcher/release" data-filterable-set=":launcher/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1011768109%2FFunctions%2F-1806149672"><span>then</span><wbr><span>Comparing</span><wbr><span><span>Long</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1011768109%2FFunctions%2F-1806149672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":launcher/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#1011768109%2FFunctions%2F-1806149672"><span class="token function">thenComparingLong</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">keyExtractor<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/function/ToLongFunction.html">ToLongFunction</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">Comparator</a><span class="token operator">&lt;</span><a href="https://developer.android.com/reference/kotlin/java/util/Comparator.html">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+sourceset_dependencies = '{":app/release":[],":launcher-test/release":[],":launcher/release":[]}'
