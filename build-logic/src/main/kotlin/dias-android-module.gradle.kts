@@ -20,6 +20,7 @@ import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.JavaVersion
+import kotlin.jvm.optionals.getOrNull
 
 private val majorCompileSdkVersion
   get() = getSdkVersion("compile-major")
@@ -37,6 +38,8 @@ private fun getSdkVersion(suffix: String) = libs
   .get()
   .requiredVersion
   .toInt()
+
+libs.findPlugin("dokka").getOrNull()?.get()?.pluginId?.let(plugins::apply)
 
 extensions.configure(CommonExtension::class.java) {
   defaultConfig.apply {

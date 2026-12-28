@@ -12,8 +12,10 @@ jobs:
       - name: Deploy
         uses: MathieuSoysal/Javadoc-publisher.yml@v3.0.2
         with:
+          custom-command: ./gradlew :dokkaGenerate
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          javadoc-branch: javadoc
           java-version: 17
+          javadoc-branch: javadoc
+          javadoc-source-folder: build/dokka/html
           project: gradle
           target-folder: javadoc
